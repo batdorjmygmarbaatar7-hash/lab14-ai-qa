@@ -94,31 +94,22 @@ def test_password_strength_boundary(password, expected):
 # Тодорхойгүй нөхцөлүүд
 # ==========================================
 
+# Тестийн засвар (Ажил 2c): AI тодорхойгүй 6 тохиолдлыг pytest.skip хийж шийдвэр
+# гаргаагүй байсан. Шийдвэр: спецификацийн 4 дүрмийг ҮГЧЛЭН мөрдөнө — 4 дүрмийг
+# хангасан бол True. Спекэд зай, дараалсан цэг, домэйны эхэнд/төгсгөлд цэгийн
+# тухай дүрэм алга тул эдгээрийг хүлээж авна (README "Тодруулах асуулт"-д бичсэн).
+# A@TEST.COM: домэйн нэр том/жижиг үсэг ялгадаггүй тул test.com-той ижил -> False.
 @pytest.mark.parametrize(
-    "email",
+    "email, expected",
     [
-        " user@example.com ",
-        "user@sub.test.com",
-        "user@.com",
-        "user@domain.",
-        "user name@example.com",
-        "user@domain..com",
+        (" user@example.com ", True),   # зайн тухай дүрэм спекэд алга
+        ("user@sub.test.com", True),    # спек зөвхөн test.com-ийг хориглоно, дэд домэйныг биш
+        ("user@.com", True),            # '@'-ийн дараа '.' бий (дүрэм 2 үгчлэн хангагдсан)
+        ("user@domain.", True),         # '.' бий
+        ("user name@example.com", True),  # зайн тухай дүрэм спекэд алга
+        ("user@domain..com", True),     # дараалсан цэгийн тухай дүрэм алга
+        ("A@TEST.COM", False),          # test.com домэйн, том үсгээр
     ],
 )
-def test_email_unspecified_cases(email):
-    """
-    ТОДРУУЛАХ ШААРДЛАГАТАЙ:
-
-    Спецификацид дараах нөхцөлүүдийн талаар тодорхой заагаагүй:
-    - Эхлэл болон төгсгөлийн хоосон зайг зөвшөөрөх эсэх.
-    - test.com нь зөвхөн яг домэйн байх уу,
-      эсвэл sub.test.com зэрэг дэд домэйныг хамруулах эсэх.
-    - Домэйны эхлэл, төгсгөлд цэг байж болох эсэх.
-    - Хоосон зай болон дараалсан цэгийг зөвшөөрөх эсэх.
-
-    Иймээс эдгээр нь PASS/FAIL шалгалт биш.
-    Тестийн тайлбарт тодорхойгүй нөхцөлүүдийг баримтжуулав.
-    """
-    pytest.skip(
-        f"Спецификацид тодорхойгүй нөхцөл: {email}"
-    )
+def test_email_unspecified_cases_decided(email, expected):
+    assert validators.is_valid_email(email) == expected
