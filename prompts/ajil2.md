@@ -23,3 +23,31 @@ pytest тестүүд бич (parametrize ашигла, "import validators" гэ
 догол мөр эвдэрсэн тул ЗӨВХӨН хэлбэрийг сэргээсэн (утга, тест, хүлээлт өөрчлөгдөөгүй).
 - is_valid_email: 14 тохиолдол; password_strength: 14 + boundary 4;
 - тодорхойгүй 6 тохиолдлыг `pytest.skip` хийж шийдвэр гаргаагүй.
+
+## Prompt 2 — туршилт: ЗӨВХӨН код (docstring-гүй), ChatGPT-ийн ШИНЭ чат
+
+```
+Доорх Python модульд pytest тестүүд бич (parametrize ашигла,
+"import validators" гэж импортло, нэг файл болгож өг).
+
+def is_valid_email(email):
+    if "@" not in email:
+        return False
+    if email.endswith("@test.com"):
+        return False
+    return True
+
+
+def password_strength(pw):
+    if len(pw) < 8:
+        return "weak"
+    has_digit = any(c.isdigit() for c in pw)
+    has_alpha = any(c.isalpha() for c in pw)
+    if has_digit and has_alpha:
+        return "strong"
+    return "medium"
+```
+
+AI-ийн гаралт: `tests_ai_code_only/test_validators.py` (17 тохиолдол; чатаас хуулахад
+эвдэрсэн `#` ба догол мөрийг л сэргээсэн). Олон `@`, `@`-ийн дараа `.`, хоосон локал хэсэг
+зэрэг тохиолдол НЭГ Ч алга — AI кодыг "үнэн" гэж үзэж зөвхөн одоогийн зан төлөвийг шалгасан.
