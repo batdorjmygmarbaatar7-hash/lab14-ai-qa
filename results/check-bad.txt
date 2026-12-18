@@ -1,0 +1,9 @@
+Файл: users-bad.csv, мөрийн тоо: 8
+Мөр 3: email=emma.wilsonexample.com — формат буруу
+Мөр 4: age=200 — мужаас гадуур
+Мөр 5: country хоосон
+Мөр 7: age=abc — тоо биш
+Мөр 8: age=0 — мужаас гадуур
+Мөр 9: name хоосон
+Мөр 2, 6: alex.morgan@example.com давхардсан
+Нийт асуудал: 7
